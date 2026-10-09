@@ -567,8 +567,27 @@ service cloud.firestore {
     // ═══════════════════════════════════════════════════════════════════════════
 
     // ── mason-navigator: shared map routes (public, append-only) ───────────────
+    // School-Map has no sign-in, so creates stay public, but only in the
+    // shape the app writes: 2–10 room keys, a short name, a server timestamp.
+    // (Unchecked docs let anyone plant an XSS payload behind an innocent
+    // ?r=<id> link.) Reads are by ID only: nothing lists routes.
+    function validStopAt(s, i) {
+      return s.size() <= i || (s[i] is string && s[i].matches('^[A-Za-z0-9_-]{1,24}$'));
+    }
+    function validRoute(d) {
+      return d.keys().hasOnly(['stops', 'name', 'created'])
+        && d.stops is list && d.stops.size() >= 2 && d.stops.size() <= 10
+        && validStopAt(d.stops, 0) && validStopAt(d.stops, 1) && validStopAt(d.stops, 2)
+        && validStopAt(d.stops, 3) && validStopAt(d.stops, 4) && validStopAt(d.stops, 5)
+        && validStopAt(d.stops, 6) && validStopAt(d.stops, 7) && validStopAt(d.stops, 8)
+        && validStopAt(d.stops, 9)
+        && d.get('name', '') is string && d.get('name', '').size() <= 40
+        && d.created == request.time;
+    }
     match /routes/{id} {
-      allow read, create: if true;
+      allow get: if true;
+      allow list: if false;
+      allow create: if validRoute(request.resource.data);
       allow update, delete: if false;
     }
 
