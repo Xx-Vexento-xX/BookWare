@@ -56,7 +56,7 @@ const SEARCH_PROVIDERS = [
 // (whether they completed it or skipped) — a soft, one-time nudge to check
 // out the project on GitHub. Tracked in localStorage so retakes never show it again.
 const GITHUB_STAR_KEY  = 'bw-github-star-shown';
-const GITHUB_REPO_URL  = 'https://github.com/DaEpickid540/BookWare';
+const GITHUB_REPO_URL  = 'https://github.com/Xx-Vexento-xX/BookWare';
 
 const GENRE_OPTIONS = [
   { key: 'fantasy',     label: 'Fantasy',                  icon: 'bi-stars' },
