@@ -281,7 +281,7 @@ Every collection referenced anywhere under `public/js/`, found by grepping for
 - **Client code:** grepped across all of `public/js/` — the only hits for the string `notifications` are the *UI* concept (`renderNotifications()`, `notifBannerInner`, `#notifWishlist` toggle) in `student.js`, none of which touch a Firestore `notifications` collection. **No file reads or writes this collection.** This is dead/future-reserved surface: safe (default-deny elsewhere would have been worse), but worth knowing it does nothing yet.
 
 ### Non-BookWare collections in the same rules file (different apps, same project)
-`routes/{id}` (mason-navigator) and `os_users`, `os_invites`, `os_teacherRequests`,
+`os_users`, `os_invites`, `os_teacherRequests`,
 `os_settings`, `os_hostingStatus`, `sessionTemplates`, `occurrences` (+
 `occurrences/{id}/signups`) (opensched) are declared in `firestore.rules:437-593`
 but are **not referenced anywhere in `mysite/public/js/`** — confirmed by grep.
@@ -472,7 +472,6 @@ server-side rule is cited for each so it's clear the real gate is elsewhere:
 | `pendingUsers/{emailKey}` (404-414) | `get`: only the matching email's own signed-in user. `list`: admin only. | Create/update: admin only. Delete: admin, or the matching user (self-claim cleanup). | Email-match via `request.auth.token.email.lower()` |
 | `admin/{doc}` (420-423) | Any signed-in user | Admin only | — |
 | `notifications/{userId}/**` (426-429) | Owner only | Admin or teacher | Declared, unused (see §3) |
-| `routes/{id}` (438-441) | Public, append-only | Create only (no update/delete) | Different app (mason-navigator) |
 | `os_*`, `sessionTemplates`, `occurrences` (445-593) | Various | Various | Different app (opensched); own `osUserRole()`/`isOsAdmin()`/`isOsTeacher()` helper functions, fully separate from BookWare's `userRole()`/`isAdmin()`/`isTeacher()` |
 | `{document=**}` catch-all (596-598) | Deny | Deny | Default-deny backstop |
 
