@@ -563,14 +563,8 @@ service cloud.firestore {
     // ═══════════════════════════════════════════════════════════════════════════
     // SHARED DEFAULT DB — other school-suite apps. Namespaced so they never touch
     // BookWare's collections. This file is the authoritative ruleset for the
-    // shared default database; School-Map and opensched must NOT deploy their own.
+    // shared default database; opensched must NOT deploy its own.
     // ═══════════════════════════════════════════════════════════════════════════
-
-    // ── mason-navigator: shared map routes (public, append-only) ───────────────
-    match /routes/{id} {
-      allow read, create: if true;
-      allow update, delete: if false;
-    }
 
     // ── opensched: flex-time scheduling. Its users live under os_users/ to avoid
     //    colliding with BookWare's users/. ──────────────────────────────────────
